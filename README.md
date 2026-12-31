@@ -1,6 +1,6 @@
 # Step
 
-A to-do list that can grow into a project, at step.melkoh.dev (not live yet). The sibling of [Snip](https://github.com/Melkoh02/video-editor), [Snap](https://github.com/Melkoh02/snap) and [Swap](https://github.com/Melkoh02/swap), with the same look.
+A to-do list that can grow into a project, at [step.melkoh.dev](https://step.melkoh.dev). The sibling of [Snip](https://github.com/Melkoh02/video-editor), [Snap](https://github.com/Melkoh02/snap) and [Swap](https://github.com/Melkoh02/swap), with the same look.
 
 It starts as one empty list. Everything else shows up when you use it.
 
