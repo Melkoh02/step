@@ -28,3 +28,5 @@ export function sayDay(key: string, from = today()) {
   const short = `${d.getDate()} ${capital(MONTHS[d.getMonth()]).slice(0, 3)}`
   return d.getFullYear() === toDate(from).getFullYear() || Math.abs(count) < 180 ? short : `${short} ${d.getFullYear()}`
 }
+/** The same inside a sentence: "today", but still "1 Dec". */
+export const sayWithin = (key: string, from = today()) => { const said = sayDay(key, from); return /\d/.test(said) ? said : said.toLowerCase() }

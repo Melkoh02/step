@@ -1,14 +1,16 @@
 {
   "name": "step",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run --dir src",
+    "test:firebase": "npx --yes firebase-tools@16.0.1 emulators:exec --only firestore --project demo-step \"vitest run --config firebase/vitest.config.ts\"",
+    "emulators": "npx --yes firebase-tools@16.0.1 emulators:start --only auth,firestore --project demo-step"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.1",
