@@ -38,6 +38,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return
+  // Firebase answers these itself, for signing in with Google.
+  if (new URL(request.url).pathname.startsWith('/__/')) return
   event.respondWith(request.mode === 'navigate' ? openPage(request) : fromCache(request))
 })
 

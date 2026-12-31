@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything not allowed below is denied.
+
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    // One document for each list, goal, task and note. See src/sync/local.ts.
+    match /users/{uid}/records/{recordId} {
+      function isValid(record) {
+        return record.keys().hasOnly(['kind', 'editedAt', 'deleted', 'data', 'schemaVersion', 'updatedAt'])
+          && record.kind in ['lists', 'goals', 'tasks', 'notes']
+          && record.editedAt is int
+          && record.editedAt > 0
+          && record.editedAt < request.time.toMillis() + 86400000
+          && record.deleted is bool
+          && record.data is string
+          && record.data.size() <= 500000
+          && record.schemaVersion is int
+          && record.updatedAt == request.time
+          && recordId.size() <= 128;
+      }
+
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && isValid(request.resource.data);
+      // An older edit never replaces a newer one.
+      allow update: if isOwner(uid) && isValid(request.resource.data)
+        && request.resource.data.kind == resource.data.kind
+        && request.resource.data.editedAt > resource.data.editedAt;
+    }
+
+    // Tells a device how far its clock is off.
+    match /users/{uid}/meta/clock {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { addDays, DAYS, isDay, MONTHS, today, toDate, toKey } from './days'
+import { addDays, DAYS, isDay, MONTHS, today, toDate } from './days'
 import type { Priority } from './types'
 
 /** Something recognised in what was typed. `raw` is how it was written. */
@@ -42,5 +42,3 @@ export function readTask(typed: string, ignored: string[] = [], now = today()): 
 /** The lines of a pasted list, without bullets, numbers or empty boxes. */
 export const readLines = (text: string) =>
   text.split(/\r?\n/).map((line) => line.replace(/^\s*(?:(?:[-*•–]|\d+[.)])\s+)?(?:\[[ x]?\]\s+)?/i, '').trim()).filter(Boolean)
-
-export const monthOf = (key: string, offset: number) => { const d = toDate(key); return toKey(new Date(d.getFullYear(), d.getMonth() + offset, 1)) }
