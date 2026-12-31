@@ -39,7 +39,7 @@ npm run dev
 
 `npm run lint`, `npm test` and `npm run build` are the checks to pass before a commit. `npm run test:firebase` tests the database rules and needs Java 25.
 
-For accounts, run `npm run emulators` and start the app with `VITE_EMULATOR=1`. Without that, sign-in only shows once `src/sync/config.ts` names a Firebase project.
+For accounts, run `npm run emulators` and start the app with `VITE_EMULATOR=1`. Without that, the app uses the real project, `melkoh-step`.
 
 | Folder | What is in it |
 | --- | --- |
