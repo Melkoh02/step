@@ -1,11 +1,11 @@
-name: Deploy to GitHub Pages
+name: Deploy to Firebase
 
 on:
   push:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: deploy
@@ -20,12 +20,22 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # The Firestore emulator needs it.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - run: npm run test:firebase
       - run: npm run build
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          cname: step.melkoh.dev
+      # The page and the database rules go out together.
+      - name: Deploy
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase.json
+        run: |
+          printf '%s' "$SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          npx --yes firebase-tools@16.0.1 deploy --only hosting,firestore:rules --non-interactive
+          rm "$GOOGLE_APPLICATION_CREDENTIALS"

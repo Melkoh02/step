@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [lint, test, build]
+        script: [lint, test, 'test:firebase', build]
     name: ${{ matrix.script }}
     runs-on: ubuntu-latest
     steps:
@@ -27,5 +27,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # The Firestore emulator needs it.
+      - if: matrix.script == 'test:firebase'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
       - run: npm ci
       - run: npm run ${{ matrix.script }}
