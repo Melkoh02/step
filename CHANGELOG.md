@@ -19,8 +19,4 @@ The first release.
 - Works without a connection, and installs as an app
 - Phone layout, with swipes to finish a task or change its date
 
-### Deployed separately
-
-- The Firestore database rules, sent to Firebase together with the page
-
 [1.0.0]: https://github.com/Melkoh02/step/releases/tag/v1.0.0
