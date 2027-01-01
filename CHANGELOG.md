@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2027-01-01
+
+### Fixed
+
+- An edit could be lost, or never reach the account, after the device's clock had been ahead
+
 ## [1.0.0] - 2026-12-31
 
 The first release.
@@ -19,4 +25,5 @@ The first release.
 - Works without a connection, and installs as an app
 - Phone layout, with swipes to finish a task or change its date
 
+[1.0.1]: https://github.com/Melkoh02/step/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Melkoh02/step/releases/tag/v1.0.0
