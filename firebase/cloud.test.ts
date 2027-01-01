@@ -77,6 +77,14 @@ describe('the cloud', () => {
     await vi.waitFor(() => expect(pages.flatMap((page) => page.docs).map(({ id }) => id)).toEqual(['a']), 5000)
     stop()
   })
+  it('gets a new token when the old one says the address isn’t confirmed', async () => {
+    const renew = vi.fn(async () => {})
+    const cloud = new FirestoreCloud(as('ana', false), 'ana', renew)
+    await expect(cloud.clockOffset()).rejects.toThrow()
+    expect(renew).toHaveBeenCalledTimes(1)
+    await expect(cloud.fetchSince(null)).rejects.toThrow()
+    expect(renew).toHaveBeenCalledTimes(2)
+  })
   it('knows how far the clock is off', async () => {
     expect(Math.abs(await new FirestoreCloud(as('ana'), 'ana').clockOffset())).toBeLessThan(5000)
   })

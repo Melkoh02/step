@@ -45,16 +45,18 @@ export class FirestoreCloud implements Cloud {
     return cursor === null ? query(this.records, byTime) : query(this.records, where('updatedAt', '>', Timestamp.fromMillis(cursor)), byTime)
   }
 
-  async fetchSince(cursor: number | null): Promise<Page> {
+  /** The rules want a confirmed address, and an older token still says it isn't. */
+  private async withNewToken<T>(work: () => Promise<T>): Promise<T> {
     try {
-      return await this.download(cursor)
+      return await work()
     } catch (error) {
       if (!isRefused(error)) throw error
-      // The rules want a confirmed address, and an older token still says it isn't.
       await orTimeOut(this.renew())
-      return this.download(cursor)
+      return work()
     }
   }
+
+  fetchSince(cursor: number | null): Promise<Page> { return this.withNewToken(() => this.download(cursor)) }
 
   private async download(cursor: number | null): Promise<Page> {
     const all: QueryDocumentSnapshot[] = []
@@ -101,8 +103,8 @@ export class FirestoreCloud implements Cloud {
   }
 
   async clockOffset() {
-    const start = Date.now()
-    await orTimeOut(setDoc(this.clock, { at: serverTimestamp() }))
+    let start = 0
+    await this.withNewToken(() => { start = Date.now(); return orTimeOut(setDoc(this.clock, { at: serverTimestamp() })) })
     const here = (start + Date.now()) / 2
     const stored = await orTimeOut(getDocFromServer(this.clock))
     return (stored.data() as { at: Timestamp }).at.toMillis() - here
