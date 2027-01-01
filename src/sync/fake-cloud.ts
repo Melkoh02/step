@@ -9,8 +9,9 @@ export class FakeCloud implements Cloud {
   loseNextAnswer = false
   /** How far the server's clock is ahead of the device's. */
   offset = 0
-  private clock = 1_000_000
-  private listeners = new Set<(page: Page) => void>()
+  /** The server's time, for when something was stored. */
+  clock = 1_000_000
+  private listeners = new Set<{ onPage: (page: Page) => void; onError: () => void }>()
 
   private check() { if (!this.online) throw new Error('offline') }
 
@@ -29,13 +30,21 @@ export class FakeCloud implements Cloud {
     }
     this.clock++
     for (const doc of docs) this.records.set(doc.id, { ...doc, updatedAt: this.clock })
-    if (this.loseNextAnswer) { this.loseNextAnswer = false; throw new Error('connection lost') }
-    for (const listener of this.listeners) listener({ docs, cursor: this.clock })
+    if (this.loseNextAnswer) {
+      this.loseNextAnswer = false
+      // Whoever listens doesn't hear of it either, but knows that the connection was lost.
+      const cut = [...this.listeners]
+      this.listeners.clear()
+      for (const { onError } of cut) onError()
+      throw new Error('connection lost')
+    }
+    for (const { onPage } of this.listeners) onPage({ docs, cursor: this.clock })
   }
 
-  listen(_: number, onPage: (page: Page) => void) {
-    this.listeners.add(onPage)
-    return () => { this.listeners.delete(onPage) }
+  listen(_: number, onPage: (page: Page) => void, onError: () => void) {
+    const listener = { onPage, onError }
+    this.listeners.add(listener)
+    return () => { this.listeners.delete(listener) }
   }
 
   async clockOffset() { this.check(); return this.offset }
