@@ -50,4 +50,13 @@ For accounts, run `npm run emulators` and start the app with `VITE_EMULATOR=1`. 
 | `src/ui` | The interface |
 | `firestore.rules`, `firebase` | Who may read and write what, and its tests |
 
-A push to `main` deploys the page and the database rules to Firebase Hosting. It needs the repository secret `FIREBASE_SERVICE_ACCOUNT`.
+## Deploying
+
+By hand, from the release tag on `main`, once CI has passed on the commit being released:
+
+```sh
+npm run build
+npx firebase-tools@16.0.1 deploy --only hosting,firestore:rules
+```
+
+This sends the page and the database rules to the Firebase project in `.firebaserc`. It needs `firebase login`. GitHub Actions only runs the checks.

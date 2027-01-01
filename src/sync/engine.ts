@@ -94,6 +94,8 @@ export class SyncEngine {
     try {
       do {
         this.again = false
+        // First, or an edit from when the clock was ahead could win from what comes in and then be refused.
+        await this.checkClock()
         // While listening, what others change arrives by itself.
         if (!this.stopListening) await this.pull()
         const refused = await this.push()
@@ -140,15 +142,18 @@ export class SyncEngine {
     if (!this.running) this.changed()
   }
 
+  private async checkClock() {
+    if (this.clockChecked || !(await pendingCount())) return
+    const offset = Math.round(await this.cloud.clockOffset())
+    await setKnown('offset', offset)
+    await correctFuture(Date.now() + offset)
+    this.clockChecked = true
+  }
+
   /** Send every change. True when the server refused some of them for good. */
   private async push(): Promise<boolean> {
     if (!(await pendingCount())) return false
-    if (!this.clockChecked) {
-      const offset = Math.round(await this.cloud.clockOffset())
-      await setKnown('offset', offset)
-      await correctFuture(Date.now() + offset)
-      this.clockChecked = true
-    }
+    await this.checkClock()
     const refused = new Set<string>()
     while (!this.stopped) {
       const docs = (await pendingDocs(BATCH + refused.size)).filter((doc) => !refused.has(doc.id))
