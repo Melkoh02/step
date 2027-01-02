@@ -48,6 +48,7 @@ For accounts, run `npm run emulators` and start the app with `VITE_EMULATOR=1`. 
 | `src/keep.ts` | Keeps the screen, the device and other tabs the same |
 | `src/sync` | Storage on the device, syncing and the account |
 | `src/ui` | The interface |
+| `src/app-menu` | The menu with all the apps, behind the logo. A copy: the original is in [melkoh.dev](https://github.com/Melkoh02/melkoh.dev/tree/master/app-menu) |
 | `firestore.rules`, `firebase` | Who may read and write what, and its tests |
 
 ## Deploying
