@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2027-01-02
+
+### Added
+
+- A menu with all of Melkoh's apps: click the logo at the top left to open another one in a new tab
+
 ## [1.0.2] - 2027-01-01
 
 ### Fixed
@@ -31,6 +37,7 @@ The first release.
 - Works without a connection, and installs as an app
 - Phone layout, with swipes to finish a task or change its date
 
+[1.1.0]: https://github.com/Melkoh02/step/releases/tag/v1.1.0
 [1.0.2]: https://github.com/Melkoh02/step/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Melkoh02/step/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Melkoh02/step/releases/tag/v1.0.0
