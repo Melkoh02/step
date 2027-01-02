@@ -33,7 +33,7 @@ export function Side({ closing }: { closing: boolean }) {
   const item = (id: string, mark: React.ReactNode, name: string, count: number | string) => <li key={id}><button type="button" aria-current={s.place === id} onClick={() => go(id)}>{mark}<span>{name || 'Untitled'}</span><small>{count}</small></button></li>
   return (
     <nav className="side sheet" aria-label="Lists" data-closing={closing}>
-      <div className="brand"><Logo />Step</div>
+      <div className="brand">{small ? <Logo /> : <app-menu current="step" />}Step</div>
       <ul>
         {small && <li><button type="button" onClick={() => useStep.setState({ finding: true, side: false })}><Search /><span>Search</span></button></li>}
         {item('today', <Sun />, 'Today', open((task) => !!task.due && task.due <= s.today))}

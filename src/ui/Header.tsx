@@ -1,3 +1,4 @@
+import '../app-menu/app-menu.js'
 import { Calendar, Columns3, List, Menu, PanelLeft, Plus, Search, SlidersHorizontal, Table } from 'lucide-react'
 import { look, newNote, openMenu, typeList } from '../actions'
 import { useNarrow } from '../narrow'
@@ -11,6 +12,7 @@ export function Header() {
   const s = useStep(), small = useNarrow(), own = isList(s), name = own ? listOf(s, s.place).name : NAMES[s.place], { view } = lookOf(s)
   return (
     <header className="header">
+      {(small || !s.side) && <app-menu current="step" />}
       {(!small || s.place === 'notes') && <button type="button" className="tool" aria-label="Lists" title="Lists" aria-expanded={s.side} onClick={() => useStep.setState({ side: !s.side })}>{small ? <Menu /> : <PanelLeft />}</button>}
       <input className="title" id="list-title" value={name} size={Math.max(name.length, 4)} readOnly={!own} aria-label={own ? 'List name' : 'Showing'} onChange={(e) => typeList(s.place, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} onBlur={(e) => own && !e.target.value.trim() && typeList(s.place, 'List')} />
       <span className="push" />
