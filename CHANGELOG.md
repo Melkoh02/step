@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2027-01-02
+
+### Fixed
+
+- The Games icon in the menu shows the word card on its forehead
+
 ## [1.1.0] - 2027-01-02
 
 ### Added
@@ -37,6 +43,7 @@ The first release.
 - Works without a connection, and installs as an app
 - Phone layout, with swipes to finish a task or change its date
 
+[1.1.1]: https://github.com/Melkoh02/step/releases/tag/v1.1.1
 [1.1.0]: https://github.com/Melkoh02/step/releases/tag/v1.1.0
 [1.0.2]: https://github.com/Melkoh02/step/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Melkoh02/step/releases/tag/v1.0.1
